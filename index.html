@@ -1,0 +1,266 @@
+<!doctype html>
+<html lang="uz">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Rang kod — hex, rgb, hsl aylantirgich</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #0b1220;
+      --panel: #111c2f;
+      --field: #0b1220;
+      --border: #27364f;
+      --text: #e5edf8;
+      --muted: #93a4bd;
+      --accent: #38bdf8;
+      --accent-ink: #052033;
+      --danger: #fca5a5;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+      background: radial-gradient(circle at top, #12283f, var(--bg) 55%);
+      color: var(--text);
+      display: flex;
+      align-items: flex-start;
+      justify-content: center;
+      padding: 16px;
+    }
+    main {
+      width: 100%;
+      max-width: 860px;
+      background: rgba(17, 28, 47, 0.92);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 24px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.4);
+    }
+    h1 { margin: 0 0 6px; font-size: 1.45rem; letter-spacing: -0.02em; }
+    p.sub { margin: 0 0 20px; color: var(--muted); font-size: 0.92rem; line-height: 1.5; }
+    section {
+      background: var(--field);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px;
+    }
+    section + section { margin-top: 14px; }
+    h2 { margin: 0 0 12px; font-size: 1.02rem; }
+    .fields {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+    label { display: block; margin-bottom: 6px; font-size: 0.82rem; color: #cbd5e1; font-weight: 600; }
+    input[type="text"] {
+      width: 100%;
+      min-width: 0;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--panel);
+      color: #f8fafc;
+      font: 500 0.95rem/1.3 ui-monospace, SFMono-Regular, Menlo, monospace;
+      outline: none;
+    }
+    input[type="color"] {
+      width: 100%;
+      height: 42px;
+      padding: 2px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--panel);
+      cursor: pointer;
+      color-scheme: dark;
+    }
+    input:focus-visible { border-color: var(--accent); box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.16); }
+    .actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+    button {
+      cursor: pointer;
+      border: 0;
+      border-radius: 10px;
+      padding: 10px 14px;
+      font: inherit;
+      font-weight: 700;
+      background: var(--accent);
+      color: var(--accent-ink);
+    }
+    button.secondary { background: #263550; color: var(--text); font-weight: 600; padding: 8px 12px; font-size: 0.85rem; }
+    button:hover { filter: brightness(1.06); }
+    button:focus-visible { outline: 2px solid #f8fafc; outline-offset: 2px; }
+    .result {
+      display: block;
+      margin-top: 12px;
+      padding: 12px;
+      border-radius: 10px;
+      background: var(--panel);
+      border: 1px solid var(--border);
+      font-size: 1rem;
+      font-weight: 700;
+      overflow-wrap: anywhere;
+      line-height: 1.5;
+    }
+    .result small { display: block; margin-top: 4px; font-weight: 500; color: var(--muted); font-size: 0.84rem; }
+    .swatch {
+      display: inline-block;
+      width: 44px;
+      height: 44px;
+      vertical-align: middle;
+      margin-right: 10px;
+      border-radius: 10px;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+    }
+    .preview {
+      margin-top: 12px;
+      padding: 14px 16px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      font-size: 1rem;
+      font-weight: 600;
+    }
+    .status { min-height: 1.4em; margin: 12px 0 0; color: var(--muted); font-size: 0.9rem; }
+    .status.error { color: var(--danger); }
+    @media (max-width: 640px) {
+      main { padding: 18px; }
+      .fields { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Rang kod</h1>
+    <p class="sub">Hex, rgb va hsl ko'rinishlarini bir-biriga aylantiradi hamda ikki rang orasidagi WCAG kontrast nisbatini hisoblaydi. Hammasi brauzeringizda ishlaydi.</p>
+
+    <section>
+      <h2>Rangni aylantirish</h2>
+      <div class="fields">
+        <div>
+          <label for="rang">Rang kodi (#ff8800, rgb(255, 136, 0), hsl(32, 100%, 50%))</label>
+          <input id="rang" type="text" value="#ff8800" spellcheck="false" autocomplete="off">
+        </div>
+        <div>
+          <label for="rang-tanla">Yoki tanlagichdan oling</label>
+          <input id="rang-tanla" type="color" value="#ff8800">
+        </div>
+      </div>
+      <div class="actions">
+        <button id="aylantir-tugma" type="button">Aylantirish</button>
+      </div>
+      <output id="aylantir-natija" class="result" for="rang rang-tanla">—</output>
+    </section>
+
+    <section>
+      <h2>Ikki rang kontrasti</h2>
+      <div class="fields">
+        <div>
+          <label for="rang-a">Birinchi rang (matn)</label>
+          <input id="rang-a" type="text" value="#000000" spellcheck="false" autocomplete="off">
+        </div>
+        <div>
+          <label for="rang-b">Ikkinchi rang (fon)</label>
+          <input id="rang-b" type="text" value="#ffffff" spellcheck="false" autocomplete="off">
+        </div>
+      </div>
+      <div class="actions">
+        <button id="kontrast-tugma" type="button">Kontrastni tekshirish</button>
+      </div>
+      <output id="kontrast-natija" class="result" for="rang-a rang-b">—</output>
+      <div id="kontrast-oldindan" class="preview" aria-hidden="true">Namuna matn</div>
+    </section>
+
+    <p id="holat" class="status" role="status" aria-live="polite"></p>
+  </main>
+
+  <script type="module">
+    import { contrast, contrastLevel, formatColor, rgbToHex } from './src/index.js';
+
+    const $ = (id) => document.getElementById(id);
+    const holatEl = $('holat');
+
+    function setStatus(text, isError = false) {
+      holatEl.textContent = text;
+      holatEl.classList.toggle('error', isError);
+    }
+
+    function setResult(el, text) {
+      el.textContent = text;
+    }
+
+    function showError(el, error) {
+      el.textContent = '—';
+      setStatus(error.message, true);
+    }
+
+    function aylantir(announce = true) {
+      try {
+        const info = formatColor($('rang').value);
+        $('rang-tanla').value = info.hex;
+        if (!document.querySelector('#aylantir-natija .swatch')) {
+          const swatch = document.createElement('span');
+          swatch.className = 'swatch';
+          $('aylantir-natija').prepend(swatch);
+        }
+        const swatch = $('aylantir-natija').querySelector('.swatch');
+        swatch.style.background = info.hex;
+        let strong = $('aylantir-natija').querySelector('span.matn');
+        if (!strong) {
+          strong = document.createElement('span');
+          strong.className = 'matn';
+          $('aylantir-natija').append(strong);
+        }
+        strong.textContent = '';
+        strong.append(document.createElement('br'), `Hex: ${info.hex}`, document.createElement('br'), `RGB: ${info.rgb}`, document.createElement('br'), `HSL: ${info.hsl}`);
+        let small = $('aylantir-natija').querySelector('small');
+        if (!small) {
+          small = document.createElement('small');
+          $('aylantir-natija').append(small);
+        }
+        small.textContent = `Oq bilan kontrast: ${info.onWhite} (${contrastLevel(info.onWhite)}) · Qora bilan: ${info.onBlack} (${contrastLevel(info.onBlack)})`;
+        if (announce) setStatus(`Rang aylantirildi: ${info.hex}.`);
+        return info;
+      } catch (error) {
+        showError($('aylantir-natija'), error);
+        return null;
+      }
+    }
+
+    function tekshirKontrast(announce = true) {
+      try {
+        const a = formatColor($('rang-a').value);
+        const b = formatColor($('rang-b').value);
+        const ratio = contrast(a.channels, b.channels);
+        const level = contrastLevel(ratio);
+        setResult($('kontrast-natija'), `${a.hex} va ${b.hex}: ${ratio}:1 (${level})`);
+        const preview = $('kontrast-oldindan');
+        preview.style.color = a.hex;
+        preview.style.background = b.hex;
+        preview.textContent = `${a.hex} — ${ratio}:1 (${level})`;
+        if (announce) setStatus(`Kontrast: ${ratio}:1 (${level}).`);
+        return { ratio, level };
+      } catch (error) {
+        showError($('kontrast-natija'), error);
+        return null;
+      }
+    }
+
+    $('aylantir-tugma').addEventListener('click', () => aylantir());
+    $('rang-tanla').addEventListener('input', () => {
+      $('rang').value = $('rang-tanla').value;
+      aylantir(false);
+    });
+    $('kontrast-tugma').addEventListener('click', () => tekshirKontrast());
+    $('rang').addEventListener('input', () => {
+      try {
+        $('rang-tanla').value = rgbToHex(formatColor($('rang').value).channels);
+      } catch {
+        /* noto'g'ri kiritish — tugma bosilganda xabar chiqadi */
+      }
+    });
+
+    aylantir(false);
+    tekshirKontrast(false);
+  </script>
+</body>
+</html>
